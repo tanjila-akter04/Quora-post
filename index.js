@@ -22,7 +22,7 @@ let posts = [
 ];
 
 app.get("/posts", (req, res) => {
-    res.send("serving working well!");
+    res.render("index.ejs", {posts});
 });
 
 app.listen(port, () => {
