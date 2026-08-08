@@ -12,10 +12,12 @@ app.use(express.static(path.join(__dirname, "public")));
 
 let posts = [
     {
+        id:"1a",
         username:"Tanjila",
         content:"I love coding.I got selected for my 1st internship!",
     },
     {
+        id:"2b",
         username:"Turin",
         content:"Hard work in important to achieve success",
     },
@@ -33,6 +35,13 @@ app.post("/posts", (req,res) => {
     let{username, content} = req.body;
     posts.push({username, content});
     res.redirect("/posts");
+});
+
+app.get("/posts/:id", (req,res) => {
+    let{id} = req.params;
+    let post = posts.find((p) => id === p.id );
+    console.log(post);
+    res.send("request working");
 });
 
 app.listen(port, () => {
